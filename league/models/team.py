@@ -1,5 +1,5 @@
-from league.identified_object import IdentifiedObject
-from league.duplicate_exceptions import DuplicateOid, DuplicateEmail
+from league.models.identified_object import IdentifiedObject
+from league.models.duplicate_exceptions import DuplicateOid, DuplicateEmail
 
 class Team(IdentifiedObject):
 

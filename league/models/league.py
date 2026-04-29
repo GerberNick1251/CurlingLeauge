@@ -1,5 +1,5 @@
-from league.duplicate_exceptions import DuplicateOid
-from league.identified_object import IdentifiedObject
+from league.models.duplicate_exceptions import DuplicateOid
+from league.models.identified_object import IdentifiedObject
 
 class League(IdentifiedObject):
     def __init__(self, oid, name):

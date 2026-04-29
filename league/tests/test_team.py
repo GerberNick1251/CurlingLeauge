@@ -1,9 +1,9 @@
-from league.team import Team
-from league.team_member import TeamMember
+from league.models import Team
+from league.models import TeamMember
 import unittest
 
-from tests.fake_emailer import FakeEmailer
-from league.duplicate_exceptions import DuplicateOid, DuplicateEmail
+from league.tests.fake_emailer import FakeEmailer
+from league.models import DuplicateOid, DuplicateEmail
 
 
 class TeamTests(unittest.TestCase):

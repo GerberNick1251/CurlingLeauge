@@ -1,6 +1,6 @@
 import unittest
-from league.team_member import TeamMember
-from tests.fake_emailer import FakeEmailer
+from league.models import TeamMember
+from league.tests.fake_emailer import FakeEmailer
 
 class TeamMemberTests(unittest.TestCase):
     def test_create(self):

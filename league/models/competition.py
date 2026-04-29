@@ -1,4 +1,4 @@
-from league.identified_object import IdentifiedObject
+from league.models.identified_object import IdentifiedObject
 
 class Competition(IdentifiedObject):
     def __init__(self, oid, teams, location, datetime = None):

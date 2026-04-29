@@ -1,10 +1,10 @@
 import datetime
 import unittest
 
-from league.competition import Competition
-from league.team import Team
-from league.team_member import TeamMember
-from tests.fake_emailer import FakeEmailer
+from league.models import Competition
+from league.models import Team
+from league.models import TeamMember
+from league.tests.fake_emailer import FakeEmailer
 
 
 class CompetitionTests(unittest.TestCase):

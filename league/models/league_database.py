@@ -2,8 +2,8 @@ import os
 import pickle
 import csv
 
-from league.team import Team
-from league.team_member import TeamMember
+from league.models.team import Team
+from league.models.team_member import TeamMember
 
 
 class LeagueDatabase:

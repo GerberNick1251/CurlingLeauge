@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import patch, call
-from league import emailer
+from league.models import emailer
+
 
 class EmailerTests(unittest.TestCase):
 

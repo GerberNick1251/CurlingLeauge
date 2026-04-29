@@ -1,8 +1,9 @@
 import unittest
 
-from league.league import League
-from league.league_database import LeagueDatabase
-from tests import test_league
+from league.models import League
+from league.models import LeagueDatabase
+from league.tests import test_league
+
 
 class LeagueTest(unittest.TestCase):
 
@@ -36,7 +37,7 @@ class LeagueTest(unittest.TestCase):
         league1 = test_league.LeagueTests.build_league()
         e1 = LeagueDatabase.instance()
         e1.add_league(league1)
-        self.assertEqual(league1, e1.league_named("Some league"))
+        self.assertEqual(league1, e1.league_named("Some models"))
 
     def test_next_oid(self):
         e1 = LeagueDatabase.instance()
@@ -51,7 +52,7 @@ class LeagueTest(unittest.TestCase):
 
         e1 = LeagueDatabase.instance()
         e1.load("leaguedb")
-        self.assertEqual(league1, e1.league_named("Some league"))
+        self.assertEqual(league1, e1.league_named("Some models"))
 
     def test_export_and_import_league_team(self):
         e1 = LeagueDatabase.instance()
@@ -60,6 +61,6 @@ class LeagueTest(unittest.TestCase):
         e1.export_league_teams(league1, "league1.csv")
 
         e1 = LeagueDatabase.instance()
-        e1.import_league_teams("Some league", "league1.csv")
-        self.assertEqual(league1, e1.league_named("Some league"))
+        e1.import_league_teams("Some models", "league1.csv")
+        self.assertEqual(league1, e1.league_named("Some models"))
 

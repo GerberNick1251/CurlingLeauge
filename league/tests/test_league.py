@@ -1,23 +1,23 @@
 import unittest
 
-from league.competition import Competition
-from league.duplicate_exceptions import DuplicateOid
-from league.league import League
-from league.team import Team
-from league.team_member import TeamMember
+from league.models import Competition
+from league.models import DuplicateOid
+from league.models import League
+from league.models import Team
+from league.models import TeamMember
 
 
 class LeagueTests(unittest.TestCase):
     def test_create(self):
-        league = League(1, "AL State Curling league")
+        league = League(1, "AL State Curling models")
         self.assertEqual(1, league.oid)
-        self.assertEqual("AL State Curling league", league.name)
+        self.assertEqual("AL State Curling models", league.name)
         self.assertEqual([], league.teams)
         self.assertEqual([], league.competitions)
 
     def test_adding_team_adds_to_teams(self):
         t = Team(1, "Ice Maniacs")
-        league = League(1, "AL State Curling league")
+        league = League(1, "AL State Curling models")
         self.assertNotIn(t, league.teams)
         league.add_team(t)
         self.assertIn(t, league.teams)
@@ -28,7 +28,7 @@ class LeagueTests(unittest.TestCase):
 
     def test_removing_teams(self):
         t = Team(1, "Ice Maniacs")
-        league = League(1, "AL State Curling league")
+        league = League(1, "AL State Curling models")
         self.assertNotIn(t, league.teams)
         league.add_team(t)
         self.assertIn(t, league.teams)
@@ -62,7 +62,7 @@ class LeagueTests(unittest.TestCase):
         t1 = Team(1, "t1")
         t2 = Team(2, "t2")
 
-        league = League(13, "AL State Curling league")
+        league = League(13, "AL State Curling models")
         league.add_team(t1)
         league.add_team(t2)
         c2 = Competition(2, [t1, t2], "Mexico")
@@ -81,7 +81,7 @@ class LeagueTests(unittest.TestCase):
 
     @staticmethod
     def build_league():
-        league = League(1, "Some league")
+        league = League(1, "Some models")
         t1 = Team(1, "t1")
         t2 = Team(2, "t2")
         t3 = Team(3, "t3")
@@ -144,4 +144,4 @@ class LeagueTests(unittest.TestCase):
 
     def test_str(self):
         league = self.build_league()
-        self.assertEqual("Some league: 3 teams, 6 competitions", str(league))
+        self.assertEqual("Some models: 3 teams, 6 competitions", str(league))
